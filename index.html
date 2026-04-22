@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 점심 메뉴 투표</title>
+    <meta name="description" content="실시간 점심 메뉴 투표 시스템. 비빔밥, 돈까스, 국밥, 샐러드 중 오늘 먹고 싶은 메뉴를 선택하세요!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LUNCH VOTE</h1>
+            <p class="subtitle">오늘의 점심 메뉴를 선택해주세요</p>
+        </header>
+
+        <main>
+            <div class="menu-grid" id="menu-grid">
+                <!-- Bibimbap -->
+                <div class="menu-item" data-menu="bibimbap">
+                    <img src="bibimbap.png" alt="비빔밥" class="menu-image">
+                    <div class="menu-name">비빔밥</div>
+                </div>
+
+                <!-- Donkatsu -->
+                <div class="menu-item" data-menu="donkatsu">
+                    <img src="donkatsu.png" alt="돈까스" class="menu-image">
+                    <div class="menu-name">돈까스</div>
+                </div>
+
+                <!-- Gukbap -->
+                <div class="menu-item" data-menu="gukbap">
+                    <img src="gukbap.png" alt="국밥" class="menu-image">
+                    <div class="menu-name">국밥</div>
+                </div>
+
+                <!-- Salad -->
+                <div class="menu-item" data-menu="salad">
+                    <img src="salad.png" alt="샐러드" class="menu-image">
+                    <div class="menu-name">샐러드</div>
+                </div>
+            </div>
+
+            <div class="vote-section">
+                <button id="vote-btn" disabled>투표하기</button>
+            </div>
+
+            <div class="results-section">
+                <h2 class="results-title">실시간 투표 현황</h2>
+                <div id="results-display">
+                    <!-- Results will be injected here -->
+                    <div class="result-bar-container">
+                        <div class="result-info">
+                            <span>비빔밥</span>
+                            <span id="pct-bibimbap">0%</span>
+                        </div>
+                        <div class="result-bar-outer">
+                            <div class="result-bar-inner" id="bar-bibimbap"></div>
+                        </div>
+                    </div>
+                    <div class="result-bar-container">
+                        <div class="result-info">
+                            <span>돈까스</span>
+                            <span id="pct-donkatsu">0%</span>
+                        </div>
+                        <div class="result-bar-outer">
+                            <div class="result-bar-inner" id="bar-donkatsu"></div>
+                        </div>
+                    </div>
+                    <div class="result-bar-container">
+                        <div class="result-info">
+                            <span>국밥</span>
+                            <span id="pct-gukbap">0%</span>
+                        </div>
+                        <div class="result-bar-outer">
+                            <div class="result-bar-inner" id="bar-gukbap"></div>
+                        </div>
+                    </div>
+                    <div class="result-bar-container">
+                        <div class="result-info">
+                            <span>샐러드</span>
+                            <span id="pct-salad">0%</span>
+                        </div>
+                        <div class="result-bar-outer">
+                            <div class="result-bar-inner" id="bar-salad"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

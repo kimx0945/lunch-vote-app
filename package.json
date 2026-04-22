@@ -1,0 +1,10 @@
+{
+  "name": "lunch-vote",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "googleapis": "^133.0.0"
+  }
+}
