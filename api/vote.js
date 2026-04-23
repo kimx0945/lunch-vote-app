@@ -8,8 +8,10 @@ export default async function handler(req, res) {
   try {
     const { menu } = req.body;
 
-    if (!menu) {
-      return res.status(400).json({ message: 'Menu is required' });
+    // Best Practice: Server-side validation
+    const validMenus = ['bibimbap', 'donkatsu', 'gukbap', 'salad'];
+    if (!menu || !validMenus.includes(menu)) {
+      return res.status(400).json({ message: 'Invalid or missing menu option' });
     }
 
     // 1. Authenticate with Google API using Service Account
@@ -25,8 +27,8 @@ export default async function handler(req, res) {
 
     const sheets = google.sheets({ version: 'v4', auth: client });
     
-    // The Sheet ID from the URL: https://docs.google.com/spreadsheets/d/<THIS_ID>/edit
-    const SPREADSHEET_ID = '1jID4wRx1tRAV_MwKJXYUKVGmKVhhtmRHL2HKOC44-K0'; 
+    // Best Practice: Store sensitive or environment-specific IDs in Environment Variables
+    const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID || '1jID4wRx1tRAV_MwKJXYUKVGmKVhhtmRHL2HKOC44-K0'; 
 
     // Menu mapping to Korean text to log
     const menuMap = {

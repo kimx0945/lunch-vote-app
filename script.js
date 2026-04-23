@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const loadVotesFromSheet = async () => {
         try {
-            const response = await fetch(SHEET_URL);
+            // Add timestamp to bypass browser caching (Best Practice for direct CSV fetching)
+            const response = await fetch(`${SHEET_URL}&t=${new Date().getTime()}`);
             const csvText = await response.text();
             const lines = csvText.split('\n');
             const dataRows = lines.slice(1); // Skip header
@@ -102,24 +103,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 200);
 
         try {
-            // POST request to Vercel Serverless Function
-            const res = await fetch('/api/vote', {
+            // POST request to Google Apps Script Web App
+            const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBbydqiHgQ01q137GoGO05HA-kUQn5Fto94OCAn-K6S9TVH51J4sBlsxnWhC-9Y-Bp_w/exec';
+            const res = await fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                // Use text/plain to avoid strict CORS preflight issues with Apps Script
+                headers: { 'Content-Type': 'text/plain' },
                 body: JSON.stringify({ menu: selectedMenu })
             });
 
-            if (res.ok) {
+            const result = await res.json();
+
+            if (result.success) {
                 voteBtn.textContent = '투표 완료!';
                 // Fetch latest data to reflect the new vote immediately
                 await loadVotesFromSheet();
+                
+                // 투표 완료 후 2초 뒤에 UI 초기화 (재투표 가능하게 변경)
+                setTimeout(() => {
+                    selectedMenu = null;
+                    menuItems.forEach(item => {
+                        item.style.pointerEvents = 'auto'; // 클릭 다시 활성화
+                        item.style.opacity = '1'; // 투명도 복구
+                        item.classList.remove('selected'); // 선택 테두리 해제
+                    });
+                    voteBtn.textContent = '투표하기';
+                    voteBtn.disabled = true;
+                }, 2000);
             } else {
-                throw new Error('Server error');
+                throw new Error('Server error: ' + result.message);
             }
         } catch (error) {
             console.error('Voting failed:', error);
             voteBtn.textContent = '투표 실패 (새로고침 요망)';
-            alert('투표 중 문제가 발생했습니다. 관리자에게 문의하거나 Vercel 환경 변수가 올바른지 확인하세요.');
+            alert('투표 중 문제가 발생했습니다. 관리자에게 문의하거나 Apps Script 설정을 확인하세요.');
         }
     });
 
